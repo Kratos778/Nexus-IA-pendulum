@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>NEXUS AI 2.0 — Cart-Pole</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>NEXUS AI <span>2.0</span></h1>
+      <div class="status" id="status">Pronto</div>
+    </header>
+
+    <main>
+      <!-- Simulação -->
+      <section class="panel simulation-panel">
+        <canvas id="sim-canvas" width="800" height="400"></canvas>
+        <div class="sim-controls">
+          <button id="btn-train" class="primary">Treinar</button>
+          <button id="btn-pause">Pausar</button>
+          <button id="btn-step">Passo</button>
+          <button id="btn-reset">Reiniciar</button>
+        </div>
+      </section>
+
+      <!-- Estado Editável (Módulo A) -->
+      <section class="panel" id="panel-state">
+        <h2>Estado Físico <small>(Módulo A)</small></h2>
+        <div class="grid-2">
+          <label>x (m) <input type="number" id="state-x" step="0.01" value="0"></label>
+          <label>v (m/s) <input type="number" id="state-v" step="0.01" value="0"></label>
+          <label>θ (°) <input type="number" id="state-theta" step="0.1" value="0"></label>
+          <label>ω (rad/s) <input type="number" id="state-omega" step="0.01" value="0"></label>
+        </div>
+        <div class="btn-row">
+          <button id="btn-apply-state">Aplicar Estado</button>
+          <button id="btn-save-scenario">Salvar Cenário</button>
+        </div>
+      </section>
+
+      <!-- Física Configurável (Módulo B) -->
+      <section class="panel" id="panel-physics">
+        <h2>Física <small>(Módulo B)</small></h2>
+        <div class="grid-2">
+          <label>Gravidade <input type="number" id="phys-g" step="0.1" value="9.8"></label>
+          <label>Massa carrinho <input type="number" id="phys-mc" step="0.1" value="1.0"></label>
+          <label>Massa haste <input type="number" id="phys-mp" step="0.1" value="0.1"></label>
+          <label>Comprimento <input type="number" id="phys-l" step="0.05" value="0.5"></label>
+          <label>Força máx <input type="number" id="phys-force" step="1" value="10"></label>
+          <label>Atrito <input type="number" id="phys-friction" step="0.01" value="0.0"></label>
+          <label>Δt (s) <input type="number" id="phys-dt" step="0.001" value="0.02"></label>
+        </div>
+        <button id="btn-apply-physics">Aplicar Física</button>
+      </section>
+
+      <!-- Cérebro -->
+      <section class="panel" id="panel-brain">
+        <h2>Cérebro</h2>
+        <div id="action-probs">
+          <div>Esquerda: <span id="prob-left">50%</span></div>
+          <div>Direita: <span id="prob-right">50%</span></div>
+        </div>
+        <div class="metrics">
+          <div>Episódio: <span id="ep-count">0</span></div>
+          <div>Passos: <span id="step-count">0</span></div>
+          <div>Média (50): <span id="avg-steps">0</span></div>
+          <div>Sucesso: <span id="success-rate">0%</span></div>
+        </div>
+      </section>
+
+      <!-- Memória (Módulos C + D) -->
+      <section class="panel" id="panel-memory">
+        <h2>Memória & Feedback</h2>
+        <div id="last-outcome" class="outcome">—</div>
+        <div id="failure-count">Falhas memorizadas: 0</div>
+        <div id="recent-experiences" class="log"></div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
